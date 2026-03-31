@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estimation Workbench</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="rail-block">
+        <h2>Load Estimation from JSON</h2>
+        <label class="upload-btn">
+          Choose JSON
+          <input id="jsonLoader" type="file" accept="application/json" />
+        </label>
+      </div>
+
+      <div class="rail-block">
+        <h2>Calibration (Adjust Algorithm)</h2>
+        <label>
+          Calibration factor
+          <input id="calibration" type="number" min="0" step="0.1" value="1" />
+        </label>
+      </div>
+
+      <div class="rail-block result-block">
+        <h2>Estimation Result</h2>
+        <p>Ingestion: <strong id="ingestionTotal">0.00</strong> PD</p>
+        <p>Transformation: <strong id="transformationTotal">0.00</strong> PD</p>
+        <p>Gold + Semantic + Power BI: <strong id="goldTotal">0.00</strong> PD</p>
+        <hr />
+        <p>Total: <strong id="grandTotal">0.00</strong> PD</p>
+      </div>
+
+      <div class="rail-block result-block">
+        <h2>Transfer to PRG Estimation</h2>
+        <p>Calibrated total: <strong id="prgTotal">0.00</strong> PD</p>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <section class="card">
+        <div class="card-header">
+          <h3>1) Ingestion Layer</h3>
+          <button id="addIngestionSource" class="outline-btn">add source</button>
+        </div>
+        <div class="table-header ingestion-grid">
+          <span>Source name</span>
+          <span>Number of objects to ingest</span>
+          <span>Source complexity</span>
+          <span>Data quality factor</span>
+        </div>
+        <div id="ingestionRows"></div>
+        <p class="assumption">Assumptions: effort = objects × source complexity × data quality × 0.5.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h3>2) Transformation Layer</h3>
+          <button id="addTransformationSource" class="outline-btn">add source</button>
+        </div>
+        <div class="table-header transformation-grid">
+          <span>Data source name</span>
+          <span>Transformations for this source</span>
+          <span>Transformation complexity</span>
+        </div>
+        <div id="transformationRows"></div>
+        <p class="assumption">Assumptions: effort = transformations × complexity × 0.8.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h3>3) Gold + Semantic + Power BI</h3>
+          <div class="grouped-buttons">
+            <button id="addDimension" class="outline-btn">add dims</button>
+            <button id="addFact" class="outline-btn">add facts</button>
+            <button id="addReport" class="outline-btn">add reports</button>
+          </div>
+        </div>
+
+        <div class="table-header dual-grid">
+          <span>Dimension objects number</span>
+          <span>Logic complexity</span>
+        </div>
+        <div id="dimensionRows"></div>
+
+        <div class="table-header dual-grid">
+          <span>Fact objects number</span>
+          <span>Logic complexity</span>
+        </div>
+        <div id="factRows"></div>
+
+        <div class="table-header report-grid">
+          <span>Number of Power BI reports</span>
+          <span>Number of tabs</span>
+          <span>Report complexity</span>
+        </div>
+        <div id="reportRows"></div>
+
+        <p class="assumption">Assumptions: dims = objects × complexity × 0.6, facts = objects × complexity × 0.9, reports = reports × tabs × complexity × 0.7.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
